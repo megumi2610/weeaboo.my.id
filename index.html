@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <meta name="description" content="Weeaboo (weeaboo.my.id) — anime, manga & manhwa tiap hari. Tonton semua Shorts YouTube, baca artikel anime & manhwa, follow TikTok @eeaboo, dan cek rekomendasi Shopee di Keranjang Kuning." />
+    <title>Weeaboo — Anime, Manga & Manhwa Tiap Hari</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdfbf9;
+        --surface: #ffffff;
+        --surface-2: #f6f1ec;
+        --ink: #1d1a22;
+        --ink-2: #57505f;
+        --line: #e8e0d8;
+        --accent: #d92344;
+        --accent-ink: #ffffff;
+        --accent-soft: #fdeef1;
+        --amber: #b97a0c;
+        --amber-soft: #fdf3e0;
+        --teal: #0e7c6b;
+        --teal-soft: #e6f4f1;
+        --orange: #e8590c;
+        --orange-soft: #fdeee4;
+        --shadow: 0 10px 30px rgba(29, 26, 34, 0.08);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131117;
+          --surface: #1d1a24;
+          --surface-2: #262230;
+          --ink: #f4f0ea;
+          --ink-2: #b3aabd;
+          --line: #353040;
+          --accent: #ff4d6d;
+          --accent-ink: #1d0a10;
+          --accent-soft: #3a1e28;
+          --amber: #f0b95a;
+          --amber-soft: #38301c;
+          --teal: #4ecdb6;
+          --teal-soft: #1d3330;
+          --orange: #ff9a5c;
+          --orange-soft: #38281c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), a.btn, a.chip, a.filter-btn { min-height: 2.25rem; }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 34px 0 8px; }
+      .hero-top { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+      .avatar {
+        width: 84px; height: 84px; border-radius: 22px; flex: none;
+        background: var(--accent); color: #fff;
+        display: grid; place-items: center;
+        font-size: 2.3rem; font-weight: 800; letter-spacing: -0.02em;
+        box-shadow: var(--shadow);
+      }
+      .hero h1 { margin: 2px 0 4px; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
+      .hero h1 .accent { color: var(--accent); }
+      .tagline { margin: 0; color: var(--ink-2); font-size: 1.02rem; max-width: 34rem; }
+      .handles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--surface); text-decoration: none; font-size: 0.86rem; font-weight: 600;
+      }
+      .chip:hover { border-color: var(--accent); }
+      .chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .dot-yt { background: #ff0033; } .dot-tt { background: var(--ink); } .dot-sh { background: var(--orange); }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 20px; border-radius: 12px; text-decoration: none;
+        font-weight: 700; font-size: 0.95rem; border: 1px solid transparent;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-ghost { background: var(--surface); border-color: var(--line); color: var(--ink); }
+      .btn:hover { filter: brightness(1.06); }
+      .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; padding: 16px 0 4px; border-top: 1px solid var(--line); }
+      .stat b { display: block; font-size: 1.25rem; letter-spacing: -0.01em; }
+      .stat span { font-size: 0.82rem; color: var(--ink-2); }
+
+      /* ---------- Player ---------- */
+      .player-section { padding: 26px 0 6px; }
+      .player-shell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        padding: 14px; box-shadow: var(--shadow);
+      }
+      .player-frame {
+        position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 480px;
+        background: #000; border-radius: 12px; overflow: hidden;
+      }
+      .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+      .now-playing { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 12px 4px 2px; }
+      .now-playing .label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+      .now-playing h2 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+      .now-playing a { font-size: 0.88rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+      /* ---------- Sections ---------- */
+      section.block { padding: 30px 0 6px; }
+      .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 6px; }
+      .section-head h2 { margin: 0; font-size: 1.45rem; letter-spacing: -0.01em; }
+      .section-head p { margin: 0; color: var(--ink-2); font-size: 0.92rem; }
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+      .filter-btn {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      }
+      .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column; text-align: left;
+        font: inherit; color: inherit; padding: 0; cursor: pointer; width: 100%;
+      }
+      .card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+      .card:focus-visible, .filter-btn:focus-visible, .btn:focus-visible, .chip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .thumb { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .play-badge {
+        position: absolute; right: 10px; bottom: 10px; width: 38px; height: 38px; border-radius: 50%;
+        background: rgba(10, 8, 14, 0.82); color: #fff; display: grid; place-items: center; font-size: 0.85rem;
+      }
+      .views-badge {
+        position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px;
+        background: rgba(10, 8, 14, 0.82); color: #fff; font-size: 0.74rem; font-weight: 600;
+      }
+      .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      .card-body h3 { margin: 0; font-size: 0.97rem; line-height: 1.4; font-weight: 700; }
+      .meta { margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--ink-2); }
+      .tag { padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+      .tag-anime { background: var(--accent-soft); color: var(--accent); }
+      .tag-manhwa { background: var(--amber-soft); color: var(--amber); }
+      .tag-animasi { background: var(--teal-soft); color: var(--teal); }
+      .empty-note { display: none; color: var(--ink-2); padding: 18px 0; }
+
+      /* ---------- Platform cards ---------- */
+      .platforms { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
+      @media (min-width: 760px) { .platforms { grid-template-columns: 1fr 1fr; } }
+      .platform {
+        border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--surface);
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .platform h3 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+      .platform p { margin: 0; color: var(--ink-2); font-size: 0.94rem; }
+      .platform .btn { align-self: flex-start; margin-top: auto; }
+      .platform .mini-stats { display: flex; gap: 20px; font-size: 0.85rem; color: var(--ink-2); }
+      .platform .mini-stats b { color: var(--ink); font-size: 1rem; display: block; }
+      .badge-live { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+      .badge-tt { background: var(--ink); color: var(--bg); }
+      .badge-sh { background: var(--orange-soft); color: var(--orange); }
+      .products { border-top: 1px solid var(--line); margin-top: 2px; }
+      .product {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 11px 2px; border-bottom: 1px solid var(--line); text-decoration: none;
+      }
+      .product:hover .p-name { color: var(--orange); }
+      .product:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .p-name { display: block; font-weight: 700; font-size: 0.95rem; line-height: 1.35; }
+      .p-desc { display: block; font-size: 0.82rem; color: var(--ink-2); }
+      .p-price { flex: none; text-align: right; font-weight: 800; font-size: 0.92rem; color: var(--orange); white-space: nowrap; }
+      .p-price small { display: block; font-weight: 600; font-size: 0.74rem; color: var(--ink-2); }
+
+      /* ---------- Schedule ---------- */
+      .schedule { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
+      @media (min-width: 760px) { .schedule { grid-template-columns: repeat(3, 1fr); } }
+      .slot { background: var(--surface-2); border-radius: var(--radius); padding: 18px; }
+      .slot .time { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+      .slot .time small { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
+      .slot h3 { margin: 4px 0 4px; font-size: 1rem; }
+      .slot p { margin: 0; font-size: 0.88rem; color: var(--ink-2); }
+
+      footer { margin-top: 44px; border-top: 1px solid var(--line); padding: 22px 0 34px; color: var(--ink-2); font-size: 0.86rem; }
+      footer .foot-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+      footer a { font-weight: 600; }
+      .updated { font-size: 0.8rem; }
+
+      /* ---------- Nav ---------- */
+      .topnav { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 16px 0 2px; }
+      .topnav a { padding: 7px 13px; border-radius: 999px; text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--ink-2); }
+      .topnav a:hover { background: var(--surface-2); color: var(--ink); }
+      .topnav a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+      .topnav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+      /* ---------- Article cards ---------- */
+      .article-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 14px; }
+      .article-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px; display: flex; flex-direction: column; gap: 8px; text-decoration: none;
+      }
+      .article-card:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+      .article-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .article-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.4; font-weight: 700; }
+      .article-card p { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+      .article-card .meta { margin-top: auto; padding-top: 4px; }
+      .article-card .read-more { font-weight: 700; color: var(--accent); font-size: 0.85rem; }
+      .tag-panduan { background: var(--teal-soft); color: var(--teal); }
+
+      /* ---------- Sub pages (artikel / tentang / kontak / privasi) ---------- */
+      .page-view { padding: 26px 0 6px; max-width: 760px; }
+      .back-link { display: inline-block; font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; margin-bottom: 10px; }
+      .back-link:hover { text-decoration: underline; }
+      .page-view h1 { margin: 4px 0 10px; font-size: clamp(1.6rem, 4.5vw, 2.2rem); line-height: 1.2; letter-spacing: -0.01em; }
+      .page-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-2); font-size: 0.88rem; margin-bottom: 18px; }
+      .page-view p { margin: 0 0 14px; }
+      .page-view h2 { font-size: 1.2rem; margin: 26px 0 8px; letter-spacing: -0.01em; }
+      .page-view ul { margin: 0 0 14px; padding-left: 20px; }
+      .page-view li { margin-bottom: 6px; }
+      .watch-box {
+        background: var(--surface-2); border-radius: var(--radius); padding: 16px 18px; margin: 24px 0 6px;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+      }
+      .watch-box p { margin: 0; flex: 1; min-width: 200px; font-size: 0.94rem; }
+      .contact-rows { display: flex; flex-direction: column; gap: 12px; margin: 18px 0 6px; }
+      .contact-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+      }
+      .contact-row .c-label { font-weight: 800; min-width: 86px; }
+      .contact-row .c-value { color: var(--ink-2); flex: 1; min-width: 180px; font-size: 0.94rem; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <nav class="topnav" aria-label="Navigasi situs">
+        <a href="#/" data-route="beranda" aria-current="page">Beranda</a>
+        <a href="#/artikel" data-route="artikel">Artikel</a>
+        <a href="#/tentang" data-route="tentang">Tentang</a>
+        <a href="#/kontak" data-route="kontak">Kontak</a>
+        <a href="#/privasi" data-route="privasi">Privasi</a>
+      </nav>
+
+      <div id="homeView">
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <div class="hero-top">
+          <div class="avatar" aria-hidden="true">W</div>
+          <div>
+            <h1>Weeaboo<span class="accent">.</span></h1>
+            <p class="tagline">Anime, manga &amp; manhwa tiap hari — plus animasi simple yang ngejelasin hal-hal sehari-hari dengan cara yang gampang dipahami.</p>
+            <div class="handles">
+              <a class="chip" href="https://www.youtube.com/@weeabooindo" target="_blank" rel="noopener"><span class="dot dot-yt"></span>YouTube · @weeabooindo</a>
+              <a class="chip" href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener"><span class="dot dot-tt"></span>TikTok · @eeaboo</a>
+              <a class="chip" href="#platform"><span class="dot dot-sh"></span>Shopee · Keranjang Kuning</a>
+            </div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.youtube.com/@weeabooindo?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe di YouTube</a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener">Follow TikTok</a>
+          <a class="btn btn-ghost" href="#video">Lihat semua video ↓</a>
+        </div>
+        <div class="stats" aria-label="Statistik channel">
+          <div class="stat"><b>10</b><span>video tayang</span></div>
+          <div class="stat"><b>5.346</b><span>total ditonton di YouTube</span></div>
+          <div class="stat"><b>2× sehari</b><span>Shorts baru · 12.00 &amp; 20.00 WITA</span></div>
+          <div class="stat"><b>Sabtu</b><span>video panjang · 20.00 WITA</span></div>
+        </div>
+      </header>
+
+      <!-- ================= PLAYER ================= -->
+      <div class="player-section" id="putar">
+        <div class="player-shell">
+          <div class="player-frame">
+            <iframe id="player" src="https://www.youtube-nocookie.com/embed/9MGPhvyKOqw?rel=0" title="Pemutar video Weeaboo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="now-playing">
+            <span class="label">Sedang diputar</span>
+            <h2 id="nowTitle">GOJO AKHIRNYA BEBAS?! Jujutsu Kaisen Season 4 😱</h2>
+            <a id="nowLink" href="https://www.youtube.com/shorts/9MGPhvyKOqw" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= VIDEO GRID ================= -->
+      <section class="block" id="video">
+        <div class="section-head">
+          <h2>Semua Video</h2>
+          <p>Klik video untuk langsung memutarnya di sini, tanpa pindah aplikasi.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter kategori video">
+          <button class="filter-btn" data-filter="all" aria-pressed="true">Semua</button>
+          <button class="filter-btn" data-filter="anime" aria-pressed="false">Anime</button>
+          <button class="filter-btn" data-filter="manhwa" aria-pressed="false">Manhwa</button>
+          <button class="filter-btn" data-filter="animasi" aria-pressed="false">Animasi &amp; Lainnya</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="empty-note" id="emptyNote">Belum ada video di kategori ini.</p>
+      </section>
+
+      <!-- ================= ARTIKEL ================= -->
+      <section class="block" id="artikel">
+        <div class="section-head">
+          <h2>Artikel Terbaru</h2>
+          <p>Tulisan asli Weeaboo — bahasan lebih dalam dari video-video di channel.</p>
+        </div>
+        <div class="article-grid" id="articleGrid"></div>
+      </section>
+
+      <!-- ================= TIKTOK + SHOPEE ================= -->
+      <section class="block" id="platform">
+        <div class="section-head">
+          <h2>Weeaboo di Tempat Lain</h2>
+          <p>Video yang sama juga tayang di TikTok, dan rekomendasi barangnya ada di Shopee.</p>
+        </div>
+        <div class="platforms">
+          <article class="platform">
+            <h3>TikTok <span class="badge-live badge-tt">@eeaboo</span></h3>
+            <p>Semua Shorts Weeaboo juga terbit di TikTok di jam yang sama — 12.00 dan 20.00 WITA. Lagi ngejar target 600 followers buat buka TikTok Shop Affiliate.</p>
+            <div class="mini-stats">
+              <div><b>27</b>pengikut</div>
+              <div><b>12</b>mengikuti</div>
+              <div><b>44</b>suka</div>
+            </div>
+            <a class="btn btn-primary" href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener">Follow @eeaboo di TikTok</a>
+          </article>
+          <article class="platform">
+            <h3>Shopee <span class="badge-live badge-sh">Keranjang Kuning</span></h3>
+            <p>Produk-produk yang direkomendasikan di video Shopee Affiliate — dipilih dari kebutuhan harian yang dipakai terus dan dibeli ulang. Video Shopee baru tayang tiap hari jam 22.00 WITA, dan Reel-nya juga muncul di Halaman Facebook “Keranjang Kuning”. Klik produknya untuk beli lewat link affiliate:</p>
+            <div class="products">
+              <a class="product" href="https://s.shopee.co.id/8pnhArhu0w" target="_blank" rel="noopener">
+                <span><span class="p-name">MY BABY Minyak Telon Plus</span><span class="p-desc">Minyak telon bayi, perlindungan nyamuk sampai 8 jam · 60/90/150 ml</span></span>
+                <span class="p-price">Rp11.514–35.482<small>Beli ↗</small></span>
+              </a>
+              <a class="product" href="https://s.shopee.co.id/AKcTpCK0gE" target="_blank" rel="noopener">
+                <span><span class="p-name">Jas Hujan ARMOR Setelan</span><span class="p-desc">Raincoat pria &amp; wanita, bahan karet kuat anti rembes</span></span>
+                <span class="p-price">mulai Rp52.799<small>Beli ↗</small></span>
+              </a>
+              <a class="product" href="https://s.shopee.co.id/9AQVy4RgvZ" target="_blank" rel="noopener">
+                <span><span class="p-name">Azarine Hydrasoothe Sunscreen Gel SPF45 PA++++</span><span class="p-desc">Sunscreen gel ringan, no white cast · 50 ml · Shopee Mall</span></span>
+                <span class="p-price">Rp69.750<small>Beli ↗</small></span>
+              </a>
+              <a class="product" href="https://s.shopee.co.id/6fj9xjAJsl" target="_blank" rel="noopener">
+                <span><span class="p-name">Drify Infused Whitening Sachet</span><span class="p-desc">Sachet perawatan praktis untuk kebutuhan harian</span></span>
+                <span class="p-price">Rp25.000<small>Beli ↗</small></span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= SCHEDULE ================= -->
+      <section class="block" id="jadwal">
+        <div class="section-head">
+          <h2>Jadwal Tayang</h2>
+          <p>Semua jam dalam WITA.</p>
+        </div>
+        <div class="schedule">
+          <div class="slot">
+            <div class="time">12.00 <small>WITA</small></div>
+            <h3>Shorts Siang</h3>
+            <p>Topik ringan: kabar anime &amp; manhwa terbaru, nostalgia, dan fakta seru. Tayang di YouTube Shorts + TikTok.</p>
+          </div>
+          <div class="slot">
+            <div class="time">20.00 <small>WITA</small></div>
+            <h3>Shorts Malam &amp; Video Panjang Sabtu</h3>
+            <p>Shorts utama tiap malam. Khusus Sabtu, ditambah video panjang 8–15 menit — minggu ini: “Top 10 Manhwa 2026”.</p>
+          </div>
+          <div class="slot">
+            <div class="time">22.00 <small>WITA</small></div>
+            <h3>Video Shopee</h3>
+            <p>Satu rekomendasi produk kebutuhan harian tiap malam, lengkap dengan link affiliate-nya di Keranjang Kuning.</p>
+          </div>
+        </div>
+      </section>
+      </div><!-- /homeView -->
+
+      <!-- ================= HALAMAN (artikel / tentang / kontak / privasi) ================= -->
+      <main class="page-view" id="pageView" hidden></main>
+
+      <footer>
+        <strong>Weeaboo</strong> — channel anime, manga &amp; manhwa. Video baru setiap hari. Situs resmi: <a href="https://weeaboo.my.id/">weeaboo.my.id</a>
+        <div class="foot-links">
+          <a href="https://www.youtube.com/@weeabooindo" target="_blank" rel="noopener">YouTube @weeabooindo</a>
+          <a href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener">TikTok @eeaboo</a>
+          <a href="#platform">Shopee Keranjang Kuning</a>
+          <a href="#/artikel">Artikel</a>
+          <a href="#/tentang">Tentang</a>
+          <a href="#/kontak">Kontak</a>
+          <a href="#/privasi">Kebijakan Privasi</a>
+        </div>
+        <p class="updated">Daftar video diperbarui 28 November 2026 — jumlah tontonan sesuai data YouTube saat itu.</p>
+      </footer>
+    </div>
+
+    <script>
+      var videos = [
+        { id: "9MGPhvyKOqw", title: "GOJO AKHIRNYA BEBAS?! Jujutsu Kaisen Season 4 😱", date: "28 Nov 2026", views: "14", cat: "anime", catLabel: "Anime" },
+        { id: "JLQo-2KWoKA", title: "Tips dan Trik Memancing Ikan | Animasi 3D", date: "28 Nov 2026", views: "11", cat: "animasi", catLabel: "Animasi" },
+        { id: "RdIOowx8C-w", title: "Anime 80-an Paling Dikangenin! Part 2 🎞️", date: "27 Nov 2026", views: "1.147", cat: "anime", catLabel: "Anime" },
+        { id: "G0x3g79ee2Q", title: "Kenapa Anime 80-an Terasa Lebih Hidup? 🎞️", date: "26 Nov 2026", views: "1.138", cat: "anime", catLabel: "Anime" },
+        { id: "_xSE5JVEMLw", title: "Navier MENIKAH LAGI! Finale Remarried Empress 👑", date: "25 Nov 2026", views: "1.249", cat: "manhwa", catLabel: "Manhwa" },
+        { id: "EuHKIz6x7t0", title: "Finalenya BESOK! The Remarried Empress 👑🔥", date: "24 Nov 2026", views: "1.009", cat: "manhwa", catLabel: "Manhwa" },
+        { id: "1YIiz0SsoLE", title: "Top 10 Anime Fall 2026 🔥 (Skor MAL)", date: "23 Nov 2026", views: "568", cat: "anime", catLabel: "Anime" },
+        { id: "wBHBl9C0wY4", title: "Rival Solo Leveling KEMBALI BESOK! 😱🔥", date: "23 Nov 2026", views: "153", cat: "manhwa", catLabel: "Manhwa" },
+        { id: "B6y6GYu396o", title: "GTA VI: Megumin Edition 😎🔥", date: "23 Nov 2026", views: "38", cat: "animasi", catLabel: "Animasi" },
+        { id: "tpU-fZcEPKU", title: "Goku vs Beerus DI-REMAKE 3 KALI?! 😱🔥", date: "23 Nov 2026", views: "19", cat: "anime", catLabel: "Anime" }
+      ];
+
+      var grid = document.getElementById("grid");
+      var player = document.getElementById("player");
+      var nowTitle = document.getElementById("nowTitle");
+      var nowLink = document.getElementById("nowLink");
+      var emptyNote = document.getElementById("emptyNote");
+
+      function playVideo(v) {
+        player.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&autoplay=1";
+        nowTitle.textContent = v.title;
+        nowLink.href = "https://www.youtube.com/shorts/" + v.id;
+        document.getElementById("putar").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      videos.forEach(function (v) {
+        var card = document.createElement("button");
+        card.className = "card";
+        card.setAttribute("data-cat", v.cat);
+        card.setAttribute("aria-label", "Putar video: " + v.title);
+        card.innerHTML =
+          '<span class="thumb"><img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="Thumbnail video ' + v.title.replace(/"/g, "") + '" loading="lazy" />' +
+          '<span class="views-badge">▶ ' + v.views + ' ditonton</span>' +
+          '<span class="play-badge" aria-hidden="true">▶</span></span>' +
+          '<span class="card-body"><h3>' + v.title + '</h3>' +
+          '<span class="meta"><span class="tag tag-' + v.cat + '">' + v.catLabel + '</span><span>' + v.date + '</span><span>· Shorts</span></span></span>';
+        card.addEventListener("click", function () { playVideo(v); });
+        grid.appendChild(card);
+      });
+
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          var f = btn.getAttribute("data-filter");
+          var visible = 0;
+          grid.querySelectorAll(".card").forEach(function (card) {
+            var show = f === "all" || card.getAttribute("data-cat") === f;
+            card.style.display = show ? "" : "none";
+            if (show) visible++;
+          });
+          emptyNote.style.display = visible === 0 ? "block" : "none";
+        });
+      });
+    </script>
+
+    <script>
+      /* ================= Artikel & halaman statis ================= */
+      var articles = [
+        {
+          slug: "gojo-satoru-fenomena-jujutsu-kaisen",
+          title: "Gojo Satoru dan Fenomena Jujutsu Kaisen",
+          date: "28 Nov 2026", cat: "anime", catLabel: "Anime", videoId: "9MGPhvyKOqw",
+          excerpt: "Satu karakter disegel, satu fandom menunggu bertahun-tahun. Gojo Satoru adalah bukti bahwa karakter pendukung bisa lebih besar dari serialnya sendiri.",
+          body: [
+            "<p>Ada karakter yang dicintai penggemar, dan ada Gojo Satoru. Guru nyentrik dari Jujutsu Kaisen ini sudah lama melampaui status sekadar karakter anime populer — namanya jadi bahan perbincangan global setiap ada kabar baru soal dirinya, termasuk momen kebebasannya yang kami bahas di video terbaru Weeaboo.</p>",
+            "<h2>Terkuat, dan Karena Itu Disegel</h2>",
+            "<p>Dalam cerita, Gojo adalah penyihir terkuat di era modern — saking kuatnya, para antagonis tahu mereka tidak bisa menang selama Gojo bebas bergerak. Itulah kenapa alur Shibuya berakhir dengan Gojo disegel di dalam Prison Realm. Sejak momen itu, satu pertanyaan menggantung di kepala semua penggemar: kapan Gojo kembali?</p>",
+            "<h2>Kenapa Gojo Begitu Ikonik?</h2>",
+            "<p>Kombinasinya langka: kekuatan nyaris tak terbatas, tapi kepribadian santai dan suka bercanda; terkesan arogan, tapi benar-benar peduli pada murid-muridnya. Penutup mata dan mata biru Six Eyes miliknya langsung dikenali bahkan oleh orang yang belum pernah menonton animenya. Gojo praktis adalah maskot tidak resmi Jujutsu Kaisen.</p>",
+            "<h2>Menuju Musim Berikutnya</h2>",
+            "<p>Musim terbaru Jujutsu Kaisen akan membawa cerita ke skala yang lebih besar, dengan pertarungan antar-penyihir yang makin brutal dan taruhan yang makin tinggi. Buat penggemar Gojo, setiap kabar soal dirinya adalah bahan bakar hype — dan video kami merangkum kenapa momen kembalinya begitu ditunggu.</p>",
+            "<p>Menurutmu, apakah kehadiran Gojo mengubah segalanya, atau justru cerita lebih seru saat dia tidak ada? Sampaikan pendapatmu di kolom komentar videonya.</p>"
+          ]
+        },
+        {
+          slug: "kenapa-anime-80an-terasa-lebih-hidup",
+          title: "Kenapa Anime 80-an Terasa Lebih Hidup?",
+          date: "27 Nov 2026", cat: "anime", catLabel: "Anime", videoId: "G0x3g79ee2Q",
+          excerpt: "Digambar tangan sel demi sel, diwarnai cat asli, dan diiringi city pop — ada alasan kenapa anime era 80-an terasa punya nyawa yang berbeda.",
+          body: [
+            "<p>Kalau kamu pernah menonton anime tahun 80-an lalu merasa gambarnya terasa hidup dengan cara yang berbeda dari anime modern, kamu tidak sendirian. Di Weeaboo, dua video nostalgia kami soal anime 80-an termasuk yang paling banyak ditonton — dan komentar yang muncul hampir selalu sama: kok rasanya beda, ya?</p>",
+            "<h2>Digambar Tangan, Sel demi Sel</h2>",
+            "<p>Anime era itu dibuat dengan teknik cel animation: setiap gerakan digambar tangan di atas lembaran seluloid transparan, diwarnai dengan cat, lalu difoto satu per satu di atas latar yang dilukis manual. Proses yang melelahkan ini meninggalkan jejak khas — garis yang sedikit bergetar, warna yang tidak pernah benar-benar rata, dan detail latar kota atau pedesaan yang dilukis seperti lukisan sungguhan.</p>",
+            "<h2>Warna Film dan City Pop</h2>",
+            "<p>Karena direkam ke film, anime 80-an punya grain dan palet warna yang khas: langit senja oranye, lampu neon kota, dan bayangan lembut yang sulit ditiru filter digital. Musiknya pun ikonik — city pop dan synth yang optimistis, cocok dengan era ketika Jepang sedang sangat percaya diri secara ekonomi dan teknologi.</p>",
+            "<h2>Cerita yang Berani Melambat</h2>",
+            "<p>Anime lama tidak takut mengambil waktu. Ada adegan diam memandang hujan, perjalanan panjang tanpa dialog, dan episode yang fokus ke suasana ketimbang plot. Buat penonton modern yang terbiasa tempo cepat, kelambatan ini justru terasa mewah — dunia ceritanya terasa ditinggali, bukan cuma dilewati.</p>",
+            "<p>Tentu ada faktor nostalgia: banyak dari kita pertama kali jatuh cinta pada anime lewat tayangan era itu. Tapi di luar nostalgia, keterbatasan teknis zaman dulu memaksa para pembuatnya kreatif — dan kreativitas itulah yang masih terasa sampai sekarang.</p>",
+            "<p>Penasaran? Tonton video kami tentang kenapa anime 80-an terasa lebih hidup, dan lanjutannya soal anime 80-an yang paling dikangenin — lalu ceritakan anime 80-an favoritmu di kolom komentar.</p>"
+          ]
+        },
+        {
+          slug: "the-remarried-empress-navier",
+          title: "The Remarried Empress: Balas Dendam Paling Elegan di Dunia Manhwa",
+          date: "25 Nov 2026", cat: "manhwa", catLabel: "Manhwa", videoId: "_xSE5JVEMLw",
+          excerpt: "Dicampakkan di depan seluruh istana, Navier tidak menangis — dia justru meminta izin menikah lagi. Kenapa momen itu jadi salah satu yang paling ikonik di manhwa?",
+          body: [
+            "<p>Di antara sekian banyak manhwa kerajaan, The Remarried Empress punya satu adegan yang tidak pernah gagal bikin pembaca puas: Navier Elliot, permaisuri Eastern Empire yang nyaris sempurna, menerima perceraian dari suaminya — lalu di napas yang sama meminta izin untuk menikah lagi dengan pria lain, di depan seluruh istana.</p>",
+            "<h2>Permaisuri yang Terlalu Sempurna</h2>",
+            "<p>Navier digambarkan kompeten, tenang, dan dicintai rakyatnya. Masalahnya, Kaisar Sovieshu membawa pulang Rashta, seorang budak buronan yang ia jadikan selir, dan perlahan menggeser posisi Navier. Navier tidak pernah kehilangan kendali diri — dan justru ketenangan itulah yang membuat setiap pengkhianatan terasa makin menyakitkan untuk diikuti.</p>",
+            "<h2>Balas Dendam Tanpa Teriak</h2>",
+            "<p>Kebanyakan cerita balas dendam mengandalkan ledakan emosi. Navier berbeda: senjatanya adalah martabat, kecerdasan politik, dan satu keputusan yang sudah ia hitung matang-matang — menerima tawaran Pangeran Heinrey dari Western Kingdom. Adegan persetujuan cerai yang langsung disambung permintaan menikah lagi itu menjadi ikonik karena Navier merebut kembali kendali atas hidupnya tanpa merendahkan dirinya sedikit pun.</p>",
+            "<h2>Kenapa Pembaca Betah?</h2>",
+            "<p>Selain romansa, manhwa ini kuat di intrik istana: faksi bangsawan, diplomasi antar-kerajaan, dan karakter-karakter abu-abu yang motivasinya masuk akal. Rashta pun bukan sekadar penjahat kartun — dia produk dari masa lalu yang keras, yang membuat konfliknya terasa manusiawi.</p>",
+            "<p>Finale ceritanya kami bahas di video soal Navier yang menikah lagi. Tonton videonya dan putuskan sendiri: kamu tim yang puas dengan akhir Navier, atau masih berharap Sovieshu mendapat kesempatan kedua?</p>"
+          ]
+        },
+        {
+          slug: "beda-anime-manga-manhwa-manhua",
+          title: "Anime, Manga, Manhwa, Manhua: Bedanya Apa Sih?",
+          date: "24 Nov 2026", cat: "panduan", catLabel: "Panduan", videoId: "",
+          excerpt: "Semuanya komik dan animasi dari Asia, tapi cara baca, warna, dan gaya gambarnya beda-beda. Ini panduan singkatnya buat yang baru mulai.",
+          body: [
+            "<p>Di kolom komentar Weeaboo, pertanyaan ini sering muncul: manhwa itu anime juga, bukan? Jawaban singkatnya: bukan — tapi semuanya masih satu keluarga besar budaya pop Asia. Ini perbedaan dasarnya.</p>",
+            "<h2>Anime &amp; Manga — dari Jepang</h2>",
+            "<p>Anime adalah animasi dari Jepang, sedangkan manga adalah komiknya. Manga umumnya hitam-putih, dibaca dari kanan ke kiri, dan terbit per bab sebelum dibukukan. Banyak anime populer adalah adaptasi manga, walau ada juga anime orisinal yang tidak punya versi manga.</p>",
+            "<h2>Manhwa — dari Korea</h2>",
+            "<p>Manhwa adalah komik dari Korea Selatan, dibaca dari kiri ke kanan seperti buku Barat. Manhwa modern identik dengan webtoon: full color, format gulir vertikal yang nyaman dibaca di HP, dan terbit mingguan per episode. Solo Leveling dan The Remarried Empress adalah dua contoh manhwa yang meledak secara global.</p>",
+            "<h2>Manhua — dari Tiongkok</h2>",
+            "<p>Manhua berasal dari Tiongkok dan juga umumnya full color dengan format gulir vertikal. Bedanya terasa di tema: manhua banyak mengangkat kultivasi, dunia persilatan, dan mitologi Tiongkok, dengan istilah khas seperti qi dan sekte bela diri.</p>",
+            "<h2>Jadi, Mulai dari Mana?</h2>",
+            "<p>Kalau suka animasi bergerak, mulai dari anime. Kalau suka membaca cepat di HP dengan gambar full color, manhwa dan manhua webtoon cocok untukmu. Dan kalau suka pengalaman baca yang tenang dan detail, manga hitam-putih punya pesonanya sendiri. Di Weeaboo, kami membahas semuanya tiap hari — tinggal pilih topik favoritmu di daftar video.</p>"
+          ]
+        },
+        {
+          slug: "solo-leveling-standar-baru-manhwa-aksi",
+          title: "Solo Leveling: Standar Baru Manhwa Aksi",
+          date: "23 Nov 2026", cat: "manhwa", catLabel: "Manhwa", videoId: "wBHBl9C0wY4",
+          excerpt: "Dari hunter terlemah jadi yang terkuat — Solo Leveling mengubah cara dunia memandang manhwa, dan sekuelnya, Ragnarok, meneruskan estafet itu.",
+          body: [
+            "<p>Sedikit manhwa yang bisa mengklaim mengubah industri. Solo Leveling adalah salah satunya: kisah Sung Jinwoo, hunter peringkat E yang dijuluki senjata terlemah umat manusia, yang mendapat kesempatan kedua lewat sistem misterius yang hanya bisa dilihat olehnya.</p>",
+            "<h2>Formula yang Bikin Ketagihan</h2>",
+            "<p>Daya tarik utamanya sederhana tapi efektif: progres yang terasa. Setiap dungeon, setiap level, dan setiap bayangan baru yang Jinwoo kumpulkan terasa seperti hadiah untuk pembaca yang setia mengikuti. Gambar pertarungannya — gelap, tajam, penuh aura khas pasukan bayangan — menjadi standar visual baru untuk manhwa aksi.</p>",
+            "<h2>Dari Webtoon ke Anime Global</h2>",
+            "<p>Adaptasi animenya membawa Solo Leveling ke penonton yang jauh lebih luas, membuktikan bahwa cerita dari webtoon Korea bisa berdiri sejajar dengan anime Jepang terbesar. Jinwoo kini sepopuler protagonis shonen klasik mana pun.</p>",
+            "<h2>Ragnarok Meneruskan Cerita</h2>",
+            "<p>Sekuelnya, Solo Leveling: Ragnarok, mengalihkan sorotan ke generasi berikutnya dengan ancaman yang skalanya lebih besar lagi. Kembalinya seri ini kami bahas di video soal rival Solo Leveling — tonton untuk tahu kenapa para fans begitu antusias menyambutnya.</p>",
+            "<p>Sudah membaca manhwa-nya sampai tamat, atau baru kenal Jinwoo dari animenya? Keduanya valid — yang penting, selamat datang di gerbang dungeon.</p>"
+          ]
+        }
+      ];
+
+      var tentangHtml =
+        '<a class="back-link" href="#/">← Kembali ke Beranda</a>' +
+        "<h1>Tentang Weeaboo</h1>" +
+        "<p>Weeaboo adalah channel hiburan berbahasa Indonesia yang membahas anime, manga, dan manhwa setiap hari. Situs resminya adalah <strong>weeaboo.my.id</strong> — di sini kamu bisa menonton semua video, membaca artikel, dan menemukan rekomendasi produk dari channel dalam satu tempat.</p>" +
+        "<p>Channel ini mulai tayang pada 23 November 2026 dan tumbuh dari satu ide sederhana: konten anime harian yang singkat, padat, dan seru — dibawakan dengan gaya santai seperti ngobrol dengan teman sesama penggemar.</p>" +
+        "<h2>Apa Saja Isi Channel Ini?</h2>" +
+        "<ul>" +
+        "<li><strong>Anime</strong> — kabar musim terbaru, nostalgia anime klasik, dan bahasan karakter serta momen paling ikonik.</li>" +
+        "<li><strong>Manhwa</strong> — rekomendasi dan bahasan webtoon populer, dari aksi seperti Solo Leveling sampai drama istana seperti The Remarried Empress.</li>" +
+        "<li><strong>Video panjang Sabtu</strong> — satu video 8–15 menit tiap Sabtu malam, misalnya daftar Top 10 Manhwa 2026.</li>" +
+        "<li><strong>Animasi simple</strong> — animasi ringan yang menjelaskan hal-hal sehari-hari dengan cara yang gampang dipahami.</li>" +
+        "</ul>" +
+        "<h2>Jadwal Tayang</h2>" +
+        "<p>Shorts baru terbit dua kali sehari, jam 12.00 dan 20.00 WITA, di YouTube dan TikTok. Khusus Sabtu, ada tambahan video panjang jam 20.00 WITA. Video rekomendasi Shopee tayang tiap hari jam 22.00 WITA.</p>" +
+        "<h2>Di Mana Saja Weeaboo Ada?</h2>" +
+        "<ul>" +
+        "<li>YouTube: <strong>@weeabooindo</strong> — rumah utama semua video.</li>" +
+        "<li>TikTok: <strong>@eeaboo</strong> — semua Shorts juga terbit di sini, di jam yang sama.</li>" +
+        "<li>Shopee &amp; Facebook: <strong>Keranjang Kuning</strong> — rekomendasi produk kebutuhan harian dengan link affiliate.</li>" +
+        "</ul>" +
+        "<p>Terima kasih sudah mampir dan menonton. Dukunganmu — subscribe, follow, dan komentar — adalah bahan bakar channel ini untuk terus tayang setiap hari.</p>";
+
+      var kontakHtml =
+        '<a class="back-link" href="#/">← Kembali ke Beranda</a>' +
+        "<h1>Kontak</h1>" +
+        "<p>Punya pertanyaan, usul topik video, tawaran kerja sama, atau laporan soal hak cipta? Silakan hubungi Weeaboo lewat jalur resmi berikut. Kami membaca semua pesan yang masuk dan membalas secepatnya.</p>" +
+        '<div class="contact-rows">' +
+        '<div class="contact-row"><span class="c-label">Email</span><span class="c-value">plossa010@gmail.com — untuk pertanyaan umum, kerja sama, dan urusan bisnis.</span><a class="btn btn-primary" href="mailto:plossa010@gmail.com">Kirim Email</a></div>' +
+        '<div class="contact-row"><span class="c-label">YouTube</span><span class="c-value">@weeabooindo — komentar di video adalah cara tercepat untuk usul topik dan diskusi.</span><a class="btn btn-ghost" href="https://www.youtube.com/@weeabooindo" target="_blank" rel="noopener">Buka YouTube ↗</a></div>' +
+        '<div class="contact-row"><span class="c-label">TikTok</span><span class="c-value">@eeaboo — follow dan kirim pesan langsung lewat TikTok.</span><a class="btn btn-ghost" href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener">Buka TikTok ↗</a></div>' +
+        "</div>" +
+        "<p>Untuk pertanyaan seputar produk Shopee, kamu juga bisa meninggalkan komentar di video Shopee terkait atau di Halaman Facebook Keranjang Kuning.</p>";
+
+      var privasiHtml =
+        '<a class="back-link" href="#/">← Kembali ke Beranda</a>' +
+        "<h1>Kebijakan Privasi</h1>" +
+        '<div class="page-meta"><span>Berlaku sejak 28 November 2026 · weeaboo.my.id</span></div>' +
+        "<p>Kebijakan ini menjelaskan bagaimana situs Weeaboo (weeaboo.my.id) memperlakukan informasi pengunjung. Dengan mengakses situs ini, kamu menyetujui kebijakan berikut.</p>" +
+        "<h2>Informasi yang Dikumpulkan</h2>" +
+        "<p>Situs ini tidak menyediakan akun, formulir pendaftaran, atau kolom komentar, dan kami tidak meminta data pribadi seperti nama, alamat, atau nomor telepon. Satu-satunya cara kamu membagikan data pribadi adalah dengan sukarela, misalnya saat mengirim email ke alamat kontak kami — data itu hanya dipakai untuk membalas pesanmu.</p>" +
+        "<h2>Cookie dan Iklan Pihak Ketiga</h2>" +
+        "<p>Situs ini dapat menampilkan iklan dari pihak ketiga, termasuk Google AdSense. Vendor pihak ketiga, termasuk Google, menggunakan cookie untuk menayangkan iklan berdasarkan kunjunganmu sebelumnya ke situs ini dan situs lain. Kamu dapat menonaktifkan iklan yang dipersonalisasi melalui <a href=\"https://policies.google.com/technologies/ads\" target=\"_blank\" rel=\"noopener\">Pengaturan Iklan Google</a>. Kamu juga dapat menonaktifkan cookie lewat pengaturan browser masing-masing.</p>" +
+        "<h2>Konten Tersemat (Embed)</h2>" +
+        "<p>Video di situs ini diputar melalui pemutar tersemat YouTube (mode youtube-nocookie). Saat kamu memutar video, YouTube/Google dapat mengumpulkan data sesuai kebijakan privasi mereka. Tautan ke TikTok dan Shopee adalah tautan keluar biasa dan hanya bekerja saat kamu mengekliknya.</p>" +
+        "<h2>Link Afiliasi</h2>" +
+        "<p>Sebagian tautan produk di situs ini adalah link afiliasi Shopee. Jika kamu membeli melalui tautan tersebut, kami dapat menerima komisi dari Shopee tanpa biaya tambahan apa pun untukmu. Harga dan ketersediaan produk sepenuhnya ditentukan oleh Shopee dan penjual terkait.</p>" +
+        "<h2>Tautan Eksternal</h2>" +
+        "<p>Situs ini berisi tautan ke situs lain (YouTube, TikTok, Shopee, dan lainnya). Kami tidak bertanggung jawab atas konten maupun praktik privasi situs-situs tersebut.</p>" +
+        "<h2>Privasi Anak</h2>" +
+        "<p>Situs ini ditujukan untuk penonton umum. Kami tidak dengan sengaja mengumpulkan data pribadi anak di bawah usia 13 tahun. Jika kamu orang tua atau wali dan yakin anakmu telah memberikan data pribadi kepada kami, hubungi kami agar data tersebut dapat dihapus.</p>" +
+        "<h2>Perubahan Kebijakan</h2>" +
+        "<p>Kebijakan privasi ini dapat diperbarui sewaktu-waktu. Perubahan akan ditampilkan di halaman ini beserta tanggal berlakunya.</p>" +
+        "<h2>Hubungi Kami</h2>" +
+        "<p>Pertanyaan soal kebijakan privasi ini dapat dikirim ke <a href=\"mailto:plossa010@gmail.com\">plossa010@gmail.com</a> atau melalui halaman <a href=\"#/kontak\">Kontak</a>.</p>";
+
+      /* ================= Render & router ================= */
+      var homeView = document.getElementById("homeView");
+      var pageView = document.getElementById("pageView");
+      var articleGrid = document.getElementById("articleGrid");
+
+      function articleCard(a) {
+        return '<a class="article-card" href="#/artikel/' + a.slug + '">' +
+          '<span class="tag tag-' + a.cat + '" style="align-self:flex-start">' + a.catLabel + "</span>" +
+          "<h3>" + a.title + "</h3><p>" + a.excerpt + "</p>" +
+          '<span class="meta"><span>' + a.date + '</span><span class="read-more">Baca artikel →</span></span></a>';
+      }
+
+      articleGrid.innerHTML = articles.map(articleCard).join("");
+
+      function findArticle(slug) {
+        for (var i = 0; i < articles.length; i++) if (articles[i].slug === slug) return articles[i];
+        return null;
+      }
+
+      function articleHtml(a) {
+        var html = '<a class="back-link" href="#/artikel">← Semua Artikel</a>' +
+          "<h1>" + a.title + "</h1>" +
+          '<div class="page-meta"><span class="tag tag-' + a.cat + '">' + a.catLabel + "</span><span>" + a.date + "</span><span>· Weeaboo</span></div>" +
+          a.body.join("");
+        if (a.videoId) {
+          html += '<div class="watch-box"><p>Lebih seru ditonton? Artikel ini adalah versi tulisan dari salah satu video Weeaboo.</p>' +
+            '<button class="btn btn-primary" type="button" data-watch="' + a.videoId + '">▶ Tonton Videonya</button></div>';
+        }
+        return html;
+      }
+
+      function articleIndexHtml() {
+        return '<a class="back-link" href="#/">← Kembali ke Beranda</a>' +
+          "<h1>Artikel Weeaboo</h1>" +
+          "<p>Tulisan asli seputar anime, manga, dan manhwa — versi lebih dalam dari topik-topik yang dibahas di video channel.</p>" +
+          '<div class="article-grid">' + articles.map(articleCard).join("") + "</div>";
+      }
+
+      function setCurrent(routeName) {
+        document.querySelectorAll(".topnav a").forEach(function (link) {
+          if (link.getAttribute("data-route") === routeName) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+      }
+
+      function showHome() {
+        pageView.hidden = true;
+        homeView.hidden = false;
+        setCurrent("beranda");
+      }
+
+      function showPage(html, routeName) {
+        pageView.innerHTML = html;
+        homeView.hidden = true;
+        pageView.hidden = false;
+        setCurrent(routeName);
+        window.scrollTo(0, 0);
+      }
+
+      function route() {
+        var h = location.hash || "#/";
+        if (h.indexOf("#/artikel/") === 0) {
+          var a = findArticle(h.slice(10));
+          if (a) showPage(articleHtml(a), "artikel");
+          else showPage(articleIndexHtml(), "artikel");
+        } else if (h === "#/artikel") {
+          showPage(articleIndexHtml(), "artikel");
+        } else if (h === "#/tentang") {
+          showPage(tentangHtml, "tentang");
+        } else if (h === "#/kontak") {
+          showPage(kontakHtml, "kontak");
+        } else if (h === "#/privasi") {
+          showPage(privasiHtml, "privasi");
+        } else {
+          showHome();
+        }
+      }
+
+      window.addEventListener("hashchange", route);
+
+      /* Anchor di beranda (mis. #video, #platform) dari halaman lain: tampilkan beranda dulu, lalu gulir. */
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (link) {
+          var href = link.getAttribute("href");
+          if (href.length > 1 && href.indexOf("#/") !== 0 && homeView.hidden) {
+            var target = document.querySelector(href);
+            showHome();
+            if (target) setTimeout(function () { target.scrollIntoView({ behavior: "smooth" }); }, 60);
+          }
+        }
+        var watchBtn = e.target.closest ? e.target.closest("[data-watch]") : null;
+        if (watchBtn) {
+          var vid = watchBtn.getAttribute("data-watch");
+          var found = null;
+          videos.forEach(function (v) { if (v.id === vid) found = v; });
+          showHome();
+          if (found) setTimeout(function () { playVideo(found); }, 60);
+        }
+      });
+
+      route();
+    </script>
+  </body>
+</html>
