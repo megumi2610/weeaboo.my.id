@@ -275,7 +275,7 @@
           <a class="btn btn-ghost" href="#video">Lihat semua video ↓</a>
         </div>
         <div class="stats" aria-label="Statistik channel">
-          <div class="stat"><b>10</b><span>video tayang</span></div>
+          <div class="stat"><b>12</b><span>video tayang</span></div>
           <div class="stat"><b>5.346</b><span>total ditonton di YouTube</span></div>
           <div class="stat"><b>2× sehari</b><span>Shorts baru · 12.00 &amp; 20.00 WITA</span></div>
           <div class="stat"><b>Sabtu</b><span>video panjang · 20.00 WITA</span></div>
@@ -286,12 +286,12 @@
       <div class="player-section" id="putar">
         <div class="player-shell">
           <div class="player-frame">
-            <iframe id="player" src="https://www.youtube-nocookie.com/embed/9MGPhvyKOqw?rel=0" title="Pemutar video Weeaboo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe id="player" src="https://www.youtube-nocookie.com/embed/AvqqixQmui0?rel=0" title="Pemutar video Weeaboo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           </div>
           <div class="now-playing">
             <span class="label">Sedang diputar</span>
-            <h2 id="nowTitle">GOJO AKHIRNYA BEBAS?! Jujutsu Kaisen Season 4 😱</h2>
-            <a id="nowLink" href="https://www.youtube.com/shorts/9MGPhvyKOqw" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+            <h2 id="nowTitle">Top 10 Manhwa 2026 yang Wajib Kamu Baca! 📚🔥</h2>
+            <a id="nowLink" href="https://www.youtube.com/watch?v=AvqqixQmui0" target="_blank" rel="noopener">Buka di YouTube ↗</a>
           </div>
         </div>
       </div>
@@ -409,6 +409,8 @@
 
     <script>
       var videos = [
+        { id: "AvqqixQmui0", title: "Top 10 Manhwa 2026 yang Wajib Kamu Baca! 📚🔥", date: "28 Nov 2026", cat: "manhwa", catLabel: "Manhwa", fmt: "Video panjang" },
+        { id: "F9jSivM2hKk", title: "3 Manhwa Paling Viral 2026 🔥", date: "28 Nov 2026", cat: "manhwa", catLabel: "Manhwa" },
         { id: "9MGPhvyKOqw", title: "GOJO AKHIRNYA BEBAS?! Jujutsu Kaisen Season 4 😱", date: "28 Nov 2026", views: "14", cat: "anime", catLabel: "Anime" },
         { id: "JLQo-2KWoKA", title: "Tips dan Trik Memancing Ikan | Animasi 3D", date: "28 Nov 2026", views: "11", cat: "animasi", catLabel: "Animasi" },
         { id: "RdIOowx8C-w", title: "Anime 80-an Paling Dikangenin! Part 2 🎞️", date: "27 Nov 2026", views: "1.147", cat: "anime", catLabel: "Anime" },
@@ -430,7 +432,7 @@
       function playVideo(v) {
         player.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&autoplay=1";
         nowTitle.textContent = v.title;
-        nowLink.href = "https://www.youtube.com/shorts/" + v.id;
+        nowLink.href = v.fmt === "Video panjang" ? "https://www.youtube.com/watch?v=" + v.id : "https://www.youtube.com/shorts/" + v.id;
         document.getElementById("putar").scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
@@ -441,10 +443,10 @@
         card.setAttribute("aria-label", "Putar video: " + v.title);
         card.innerHTML =
           '<span class="thumb"><img src="https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg" alt="Thumbnail video ' + v.title.replace(/"/g, "") + '" loading="lazy" />' +
-          '<span class="views-badge">▶ ' + v.views + ' ditonton</span>' +
+          (v.views ? '<span class="views-badge">▶ ' + v.views + ' ditonton</span>' : '') +
           '<span class="play-badge" aria-hidden="true">▶</span></span>' +
           '<span class="card-body"><h3>' + v.title + '</h3>' +
-          '<span class="meta"><span class="tag tag-' + v.cat + '">' + v.catLabel + '</span><span>' + v.date + '</span><span>· Shorts</span></span></span>';
+          '<span class="meta"><span class="tag tag-' + v.cat + '">' + v.catLabel + '</span><span>' + v.date + '</span><span>· ' + (v.fmt || "Shorts") + '</span></span></span>';
         card.addEventListener("click", function () { playVideo(v); });
         grid.appendChild(card);
       });
