@@ -5,8 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <meta name="description" content="Weeaboo (weeaboo.my.id) — anime, manga & manhwa tiap hari. Tonton semua Shorts YouTube, baca artikel anime & manhwa, follow TikTok @eeaboo, dan cek rekomendasi Shopee di Keranjang Kuning." />
-    <title>Weeaboo — Anime, Manga & Manhwa Tiap Hari</title>
+    <meta name="description" content="Weeaboo (weeaboo.my.id) — recap & ranking anime dan manhwa, dirangkum seru. Shorts tiap hari jam 20.00 WITA, video panjang tiap Sabtu, plus animasi simple. Tonton di YouTube @weeabooindo dan follow TikTok @eeaboo." />
+    <meta property="og:title" content="Weeaboo — Anime & Manhwa, Dirangkum Seru" />
+    <meta property="og:description" content="Recap & ranking anime dan manhwa, dirangkum seru. Shorts tiap hari jam 20.00 WITA, video panjang tiap Sabtu, plus animasi simple. Tonton di YouTube @weeabooindo dan follow TikTok @eeaboo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://weeaboo.my.id" />
+    <meta property="og:image" content="https://i.ytimg.com/vi/fr1qqp89zlk/hqdefault.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Weeaboo — Anime & Manhwa, Dirangkum Seru" />
+    <meta name="twitter:description" content="Recap & ranking anime dan manhwa, dirangkum seru. Shorts tiap hari jam 20.00 WITA, video panjang tiap Sabtu, plus animasi simple. Tonton di YouTube @weeabooindo dan follow TikTok @eeaboo." />
+    <meta name="twitter:image" content="https://i.ytimg.com/vi/fr1qqp89zlk/hqdefault.jpg" />
+    <title>Weeaboo — Anime & Manhwa, Dirangkum Seru</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -195,7 +204,8 @@
 
       /* ---------- Schedule ---------- */
       .schedule { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
-      @media (min-width: 760px) { .schedule { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 760px) { .schedule { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1020px) { .schedule { grid-template-columns: repeat(4, 1fr); } }
       .slot { background: var(--surface-2); border-radius: var(--radius); padding: 18px; }
       .slot .time { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
       .slot .time small { font-size: 0.85rem; font-weight: 600; color: var(--ink-2); }
@@ -270,7 +280,7 @@
           <div class="avatar" aria-hidden="true">W</div>
           <div>
             <h1>Weeaboo<span class="accent">.</span></h1>
-            <p class="tagline">Anime, manga &amp; manhwa tiap hari — plus animasi simple yang ngejelasin hal-hal sehari-hari dengan cara yang gampang dipahami.</p>
+            <p class="tagline">Anime &amp; Manhwa, dirangkum seru. Recap, ranking, dan berita anime besar — singkat, padat, dan seru tiap hari.</p>
             <div class="handles">
               <a class="chip" href="https://www.youtube.com/@weeabooindo" target="_blank" rel="noopener"><span class="dot dot-yt"></span>YouTube · @weeabooindo</a>
               <a class="chip" href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener"><span class="dot dot-tt"></span>TikTok · @eeaboo</a>
@@ -284,10 +294,10 @@
           <a class="btn btn-ghost" href="#video">Lihat semua video ↓</a>
         </div>
         <div class="stats" aria-label="Statistik channel">
-          <div class="stat"><b>16</b><span>video tayang</span></div>
-          <div class="stat"><b>5.346</b><span>total ditonton di YouTube</span></div>
-          <div class="stat"><b>2× sehari</b><span>Shorts baru · 12.00 &amp; 20.00 WITA</span></div>
+          <div class="stat"><b>12</b><span>video terbaru</span></div>
+          <div class="stat"><b>Shorts tiap hari</b><span>20.00 WITA</span></div>
           <div class="stat"><b>Sabtu</b><span>video panjang · 20.00 WITA</span></div>
+          <div class="stat"><b>Animasi simple</b><span>Minggu/Selasa/Kamis · 23.00 WITA</span></div>
         </div>
       </header>
 
@@ -295,12 +305,12 @@
       <div class="player-section" id="putar">
         <div class="player-shell">
           <div class="player-frame">
-            <iframe id="player" src="https://www.youtube-nocookie.com/embed/AvqqixQmui0?rel=0" title="Pemutar video Weeaboo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe id="player" src="https://www.youtube-nocookie.com/embed/wxHgL-PMSho?rel=0" title="Pemutar video Weeaboo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           </div>
           <div class="now-playing">
             <span class="label">Sedang diputar</span>
-            <h2 id="nowTitle">Top 10 Manhwa 2026 yang Wajib Kamu Baca! 📚🔥</h2>
-            <a id="nowLink" href="https://www.youtube.com/watch?v=AvqqixQmui0" target="_blank" rel="noopener">Buka di YouTube ↗</a>
+            <h2 id="nowTitle">Top 10 Manga Skor Tertinggi MAL 2026</h2>
+            <a id="nowLink" href="https://www.youtube.com/watch?v=wxHgL-PMSho" target="_blank" rel="noopener">Buka di YouTube ↗</a>
           </div>
         </div>
       </div>
@@ -339,11 +349,11 @@
         <div class="platforms">
           <article class="platform">
             <h3>TikTok <span class="badge-live badge-tt">@eeaboo</span></h3>
-            <p>Semua Shorts Weeaboo juga terbit di TikTok di jam yang sama — 12.00 dan 20.00 WITA. Lagi ngejar target 600 followers buat buka TikTok Shop Affiliate.</p>
+            <p>Semua Shorts Weeaboo juga terbit di TikTok jam 20.00 WITA, dan animasi simple tayang Minggu, Selasa &amp; Kamis jam 23.00 WITA. Lagi ngejar target 600 followers buat buka TikTok Shop Affiliate.</p>
             <div class="mini-stats">
-              <div><b>27</b>pengikut</div>
-              <div><b>12</b>mengikuti</div>
-              <div><b>44</b>suka</div>
+              <div><b>32</b>pengikut</div>
+              <div><b>91</b>mengikuti</div>
+              <div><b>153</b>suka</div>
             </div>
             <a class="btn btn-primary" href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener">Follow @eeaboo di TikTok</a>
           </article>
@@ -396,19 +406,24 @@
         </div>
         <div class="schedule">
           <div class="slot">
-            <div class="time">12.00 <small>WITA</small></div>
-            <h3>Shorts Siang</h3>
-            <p>Topik ringan: kabar anime &amp; manhwa terbaru, nostalgia, dan fakta seru. Tayang di YouTube Shorts + TikTok.</p>
+            <div class="time">20.00 <small>WITA</small></div>
+            <h3>Shorts Tiap Hari</h3>
+            <p>Recap &amp; ranking anime dan manhwa tiap malam. Tayang di YouTube Shorts, TikTok, dan Instagram.</p>
           </div>
           <div class="slot">
-            <div class="time">20.00 <small>WITA</small></div>
-            <h3>Shorts Malam &amp; Video Panjang Sabtu</h3>
-            <p>Shorts utama tiap malam. Khusus Sabtu, ditambah video panjang 8–15 menit — minggu ini: “Top 10 Manga Skor Tertinggi MAL 2026”.</p>
+            <div class="time">Sabtu <small>20.00 WITA</small></div>
+            <h3>Video Panjang</h3>
+            <p>Satu video panjang 8–15 menit tiap Sabtu malam. Terbaru: “Top 10 Manga Skor Tertinggi MAL 2026”.</p>
           </div>
           <div class="slot">
             <div class="time">22.00 <small>WITA</small></div>
             <h3>Video Shopee</h3>
             <p>Satu rekomendasi produk kebutuhan harian tiap malam, lengkap dengan link affiliate-nya di Keranjang Kuning.</p>
+          </div>
+          <div class="slot">
+            <div class="time">23.00 <small>WITA</small></div>
+            <h3>Animasi Simple</h3>
+            <p>Minggu, Selasa &amp; Kamis — animasi ringan yang menjelaskan hal-hal sehari-hari. Tayang di Facebook dan TikTok.</p>
           </div>
         </div>
       </section>
@@ -418,7 +433,7 @@
       <main class="page-view" id="pageView" hidden></main>
 
       <footer>
-        <strong>Weeaboo</strong> — channel anime, manga &amp; manhwa. Video baru setiap hari. Situs resmi: <a href="https://weeaboo.my.id">weeaboo.my.id</a>
+        <strong>Weeaboo</strong> — channel anime, manga &amp; manhwa. Video baru setiap hari. Situs resmi: <a href="#/">weeaboo.my.id</a>
         <div class="foot-links">
           <a href="https://www.youtube.com/@weeabooindo" target="_blank" rel="noopener">YouTube @weeabooindo</a>
           <a href="https://www.tiktok.com/@eeaboo" target="_blank" rel="noopener">TikTok @eeaboo</a>
@@ -428,28 +443,24 @@
           <a href="#/kontak">Kontak</a>
           <a href="#/privasi">Kebijakan Privasi</a>
         </div>
-        <p class="updated">Daftar video diperbarui 3 Desember 2026 — jumlah tontonan sesuai data YouTube saat itu.</p>
+        <p class="updated">Daftar video diperbarui 8 Desember 2026.</p>
       </footer>
     </div>
 
     <script>
       var videos = [
+        { id: "fr1qqp89zlk", title: "5 Manhwa Romance yang Bikin Baper — Nomor 1 Bukan Remarried Empress?!", date: "8 Des 2026", cat: "manhwa", catLabel: "Manhwa" },
+        { id: "xVhLrkeJYrY", title: "Black Clover S2 Ep 10: Asta Dapat Pedang Baru — Tapi Masih Kalah?!", date: "7 Des 2026", cat: "anime", catLabel: "Anime" },
+        { id: "j6as0oZFvck", title: "Top 10 Anime Winter 2027 Paling Ditunggu", date: "6 Des 2026", cat: "anime", catLabel: "Anime" },
+        { id: "wxHgL-PMSho", title: "Top 10 Manga Skor Tertinggi MAL 2026", date: "5 Des 2026", cat: "manhwa", catLabel: "Manga", fmt: "Video panjang" },
+        { id: "V5MhmegbtWg", title: "3 Manga Skor Tertinggi MAL 2026", date: "5 Des 2026", cat: "manhwa", catLabel: "Manga" },
+        { id: "WGt5sYmWecE", title: "5 Manhwa MC Overpower yang Wajib Kamu Baca", date: "4 Des 2026", cat: "manhwa", catLabel: "Manhwa" },
+        { id: "N_I0FkWiKGg", title: "Top 10 Romance Anime 2026", date: "3 Des 2026", cat: "anime", catLabel: "Anime" },
+        { id: "aSHGDtSr4rA", title: "Kenapa Bulan Berubah Bentuk? | Animasi 3D", date: "3 Des 2026", cat: "animasi", catLabel: "Animasi" },
         { id: "cvnvh-sqWW4", title: "Dari NPC Jadi Raja! Overgeared Bukan Solo Leveling!", date: "2 Des 2026", cat: "anime", catLabel: "Anime" },
         { id: "xISv61rET78", title: "Kenapa Maomao Disukai Semua Orang? | The Apothecary Diaries S3", date: "1 Des 2026", cat: "anime", catLabel: "Anime" },
         { id: "L-RwEPH93sc", title: "Kenapa Langit Berwarna Biru? | Animasi 3D", date: "29 Nov 2026", cat: "animasi", catLabel: "Animasi" },
-        { id: "ai_l1vEmucs", title: "Frieren Season 3 Resmi Diumumkan! Golden Land Arc Oktober 2027", date: "29 Nov 2026", cat: "anime", catLabel: "Anime" },
-        { id: "AvqqixQmui0", title: "Top 10 Manhwa 2026 yang Wajib Kamu Baca! 📚🔥", date: "28 Nov 2026", cat: "manhwa", catLabel: "Manhwa", fmt: "Video panjang" },
-        { id: "F9jSivM2hKk", title: "3 Manhwa Paling Viral 2026 🔥", date: "28 Nov 2026", cat: "manhwa", catLabel: "Manhwa" },
-        { id: "9MGPhvyKOqw", title: "GOJO AKHIRNYA BEBAS?! Jujutsu Kaisen Season 4 😱", date: "28 Nov 2026", views: "14", cat: "anime", catLabel: "Anime" },
-        { id: "JLQo-2KWoKA", title: "Tips dan Trik Memancing Ikan | Animasi 3D", date: "28 Nov 2026", views: "11", cat: "animasi", catLabel: "Animasi" },
-        { id: "RdIOowx8C-w", title: "Anime 80-an Paling Dikangenin! Part 2 🎞️", date: "27 Nov 2026", views: "1.147", cat: "anime", catLabel: "Anime" },
-        { id: "G0x3g79ee2Q", title: "Kenapa Anime 80-an Terasa Lebih Hidup? 🎞️", date: "26 Nov 2026", views: "1.138", cat: "anime", catLabel: "Anime" },
-        { id: "_xSE5JVEMLw", title: "Navier MENIKAH LAGI! Finale Remarried Empress 👑", date: "25 Nov 2026", views: "1.249", cat: "manhwa", catLabel: "Manhwa" },
-        { id: "EuHKIz6x7t0", title: "Finalenya BESOK! The Remarried Empress 👑🔥", date: "24 Nov 2026", views: "1.009", cat: "manhwa", catLabel: "Manhwa" },
-        { id: "1YIiz0SsoLE", title: "Top 10 Anime Fall 2026 🔥 (Skor MAL)", date: "23 Nov 2026", views: "568", cat: "anime", catLabel: "Anime" },
-        { id: "wBHBl9C0wY4", title: "Rival Solo Leveling KEMBALI BESOK! 😱🔥", date: "23 Nov 2026", views: "153", cat: "manhwa", catLabel: "Manhwa" },
-        { id: "B6y6GYu396o", title: "GTA VI: Megumin Edition 😎🔥", date: "23 Nov 2026", views: "38", cat: "animasi", catLabel: "Animasi" },
-        { id: "tpU-fZcEPKU", title: "Goku vs Beerus DI-REMAKE 3 KALI?! 😱🔥", date: "23 Nov 2026", views: "19", cat: "anime", catLabel: "Anime" }
+        { id: "AvqqixQmui0", title: "Top 10 Manhwa 2026 yang Wajib Kamu Baca!", date: "28 Nov 2026", cat: "manhwa", catLabel: "Manhwa", fmt: "Video panjang" }
       ];
 
       var grid = document.getElementById("grid");
@@ -500,6 +511,28 @@
     <script>
       /* ================= Artikel & halaman statis ================= */
       var articles = [
+        {
+          slug: "5-manhwa-romance-bikin-baper",
+          title: "5 Manhwa Romance yang Bikin Baper — Nomor 1 Bukan Remarried Empress?!",
+          date: "8 Des 2026", cat: "manhwa", catLabel: "Manhwa", videoId: "fr1qqp89zlk",
+          excerpt: "Remarried Empress memang ikonik, tapi menurut skor MyAnimeList ada lima manhwa romance yang dinilai lebih tinggi oleh pembaca. Ini daftarnya, dari nomor 5 sampai sang juara.",
+          body: [
+            "<p>Kalau bicara manhwa romance berlatar istana, nama yang paling sering muncul pasti The Remarried Empress. Tapi kejutan: waktu kami menyusun ranking berdasarkan skor MyAnimeList yang dicek pada 8 Desember 2026, Navier dan kawan-kawan justru tidak menempati posisi puncak. Lima judul berikut dinilai lebih tinggi oleh para pembaca — dan nomor satunya mungkin tidak kamu duga.</p>",
+            "<h2>#5 — Why Raeliana Ended Up at the Duke's Mansion (8,19)</h2>",
+            "<p>Park Eunha bereinkarnasi menjadi Raeliana McMillan, karakter sampingan dalam novel yang takdirnya mati muda. Berbekal pengetahuan soal alur cerita, Raeliana justru mendatangi Duke Noah Wynknight dan menawarkan kesepakatan palsu demi mengubah nasibnya. Chemistry dingin-tapi-perhatian antara keduanya adalah alasan skor 8,19 terasa pantas.</p>",
+            "<h2>#4 — How to Win My Husband Over (8,26)</h2>",
+            "<p>Rudbeckia de Borgia terjebak dalam pernikahan politik dengan Izek van Omerta, ksatria utara yang dingin, di tengah keluarga yang memandangnya sebagai mata-mata musuh. Usahanya merebut hati sang suami — sambil bertahan hidup dari intrik dan monster — terasa manis sekaligus menegangkan, dan pembaca menghadiahinya skor 8,26.</p>",
+            "<h2>#3 — A Stepmother's Märchen (8,31)</h2>",
+            "<p>Shuri von Neuschwanstein menikah muda dengan seorang marquess, lalu ditinggal mati dan harus membesarkan anak-anak tiri yang seumuran dengannya. Setelah diberi kesempatan kedua lewat regresi waktu, Shuri bertekad melindungi keluarganya dengan cara yang berbeda. Tema keluarga yang hangat membuat manhwa ini bertahan di skor 8,31.</p>",
+            "<h2>#2 — I Shall Master This Family (8,33)</h2>",
+            "<p>Firentia Lombardi bereinkarnasi ke dalam keluarga paling berpengaruh di kekaisaran — keluarga yang di kehidupan sebelumnya justru mengabaikan dan menyia-nyiakannya. Kali ini, dengan ingatan masa depan dan kecerdasan bisnis, ia bertekad menjadi penguasa keluarga Lombardi yang sesungguhnya. Skor 8,33 membuktikan pembaca suka protagonis yang tumbuh pelan tapi pasti.</p>",
+            "<h2>#1 — Villains Are Destined to Die (8,50)</h2>",
+            "<p>Juara kita: Penelope Eckhart. Seorang mahasiswi terbangun sebagai villainess di dalam game otome yang ia mainkan dalam mode hard — mode di mana setiap pilihan dialog bisa berujung pada kematian karakternya. Penelope harus menaikkan afeksi para target capture yang semuanya membencinya, hanya untuk bertahan hidup. Ketegangan psikologisnya, ditambah romansa yang tumbuh tidak terduga, membuat manhwa ini memuncaki daftar dengan skor 8,50.</p>",
+            "<h2>Kenapa Genre Villainess dan Istana Bikin Betah?</h2>",
+            "<p>Ada pola yang sama di kelima judul ini: tokoh utama perempuan yang cerdas, terjebak dalam aturan istana yang kaku, dan harus memenangi permainan sosial yang taruhannya nyawa atau masa depan. Pembaca diajak ikut menyusun strategi — siapa yang bisa dipercaya, kalimat apa yang aman diucapkan di depan bangsawan — sambil disuguhi gaun megah, pesta dansa, dan romansa yang berkembang perlahan. Kombinasi intrik dan baper itulah yang membuat genre villainess dan istana susah ditinggalkan begitu sudah mulai membaca.</p>",
+            "<p>Itu dia lima manhwa romance dengan skor tertinggi versi MyAnimeList per 8 Desember 2026. Tonton versi videonya di Weeaboo untuk melihat ranking lengkapnya dibahas satu per satu — lalu ceritakan di kolom komentar: manhwa romance mana yang jadi favoritmu, dan setuju tidak nomor 1 bukan Remarried Empress?</p>"
+          ]
+        },
         {
           slug: "gojo-satoru-fenomena-jujutsu-kaisen",
           title: "Gojo Satoru dan Fenomena Jujutsu Kaisen",
@@ -597,11 +630,11 @@
         "<li><strong>Animasi simple</strong> — animasi ringan yang menjelaskan hal-hal sehari-hari dengan cara yang gampang dipahami.</li>" +
         "</ul>" +
         "<h2>Jadwal Tayang</h2>" +
-        "<p>Shorts baru terbit dua kali sehari, jam 12.00 dan 20.00 WITA, di YouTube dan TikTok. Khusus Sabtu, ada tambahan video panjang jam 20.00 WITA. Video rekomendasi Shopee tayang tiap hari jam 22.00 WITA.</p>" +
+        "<p>Shorts baru terbit tiap hari jam 20.00 WITA di YouTube, TikTok, dan Instagram. Khusus Sabtu, ada tambahan video panjang 8–15 menit jam 20.00 WITA. Video rekomendasi Shopee tayang tiap hari jam 22.00 WITA, dan animasi simple tayang Minggu, Selasa, dan Kamis jam 23.00 WITA di Facebook dan TikTok.</p>" +
         "<h2>Di Mana Saja Weeaboo Ada?</h2>" +
         "<ul>" +
         "<li>YouTube: <strong>@weeabooindo</strong> — rumah utama semua video.</li>" +
-        "<li>TikTok: <strong>@eeaboo</strong> — semua Shorts juga terbit di sini, di jam yang sama.</li>" +
+        "<li>TikTok: <strong>@eeaboo</strong> — semua Shorts juga terbit di sini jam 20.00 WITA, plus animasi simple jam 23.00 WITA pada Minggu, Selasa, dan Kamis.</li>" +
         "<li>Shopee &amp; Facebook: <strong>Keranjang Kuning</strong> — rekomendasi produk kebutuhan harian dengan link affiliate.</li>" +
         "</ul>" +
         "<p>Terima kasih sudah mampir dan menonton. Dukunganmu — subscribe, follow, dan komentar — adalah bahan bakar channel ini untuk terus tayang setiap hari.</p>";
